@@ -336,7 +336,8 @@ export const decals: ShopProduct[] = [
   { id: 'd8', title: 'Decal - Obama Tap', vendor: 'Hillbilly Fightwear', price: '$7.00', priceNum: 7, image: '/images/stickers/sticker-obama-tap.png?v=13', backImage: '/images/products/web/d7-back-thumpin.webp', type: 'decal' },
   { id: 'd9', title: 'Decal - CHM', vendor: 'Hillbilly Fightwear', price: '$7.00', priceNum: 7, image: '/images/stickers/sticker-cunt.png?v=13', backImage: '/images/products/web/d8-back-chm.webp', type: 'decal' },
   { id: 'd10', title: 'Decal - HFW', vendor: 'Hillbilly Fightwear', price: '$7.00', priceNum: 7, image: '/images/stickers/sticker-hfw.png?v=13', backImage: '/images/products/web/d9-back-myob.webp', type: 'decal' },
-  { id: 'd11', title: 'Decal - GNF Red/Blue', vendor: 'Hillbilly Fightwear', price: '$7.00', priceNum: 7, image: '/images/stickers/sticker-gnf-redblue.png?v=15', backImage: '/images/products/web/d10-back-yesyoucan.webp', type: 'decal' },
+  // d11 'Decal - GNF Red/Blue' (blue/white/ORANGE art, sticker-gnf-redblue.png) REMOVED 2026-11-10: Brad says it is not
+  // one of Brian's graphics. Also archived in Shopify. Don't re-add; the real GNF is d1 (red/white/blue).
   { id: 'd12', title: 'Decal - Thumpin Is Lovin', vendor: 'Hillbilly Fightwear', price: '$7.00', priceNum: 7, image: '/images/stickers/sticker-thumpin-is-lovin.png?v=13', backImage: '/images/products/web/d11-back-community.webp', type: 'decal' },
   { id: 'd13', title: 'Decal - Good for Community', vendor: 'Hillbilly Fightwear', price: '$7.00', priceNum: 7, image: '/images/stickers/sticker-community.png?v=13', backImage: '/images/products/web/d12-back-goodwood.webp', type: 'decal' },
   { id: 'd14', title: 'Decals - Mind Yown Business', vendor: 'Hillbilly Fightwear', price: '$7.00', priceNum: 7, image: '/images/stickers/sticker-myob.png?v=15', type: 'decal' },
