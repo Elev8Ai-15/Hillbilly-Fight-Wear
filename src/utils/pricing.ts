@@ -400,14 +400,16 @@ export function validateCart(cartItems: any[]): ValidationResult {
       return { valid: false, error: `Maximum quantity per item is ${PRICING.MAX_ITEMS_PER_PRODUCT}` }
     }
 
-    // Validate against catalog price
-    if (item.productId) {
-      const catalogItem = getProductById(item.productId)
-      if (catalogItem && Math.abs(catalogItem.priceNum - item.price) > 0.01) {
-        return {
-          valid: false,
-          error: `Price mismatch for "${item.title}". Expected $${catalogItem.priceNum.toFixed(2)}, got $${item.price.toFixed(2)}`,
-        }
+    // Every item must be a real catalog product. Before 2026-11-10 an unknown or missing productId fell through and
+    // calculateCartPricing charged the CLIENT's price (a $0.01 checkout was possible on live Stripe).
+    const catalogItem = item.productId ? getProductById(item.productId) : undefined
+    if (!catalogItem) {
+      return { valid: false, error: `"${item.title}" is not available` }
+    }
+    if (Math.abs(catalogItem.priceNum - item.price) > 0.01) {
+      return {
+        valid: false,
+        error: `Price mismatch for "${item.title}". Expected $${catalogItem.priceNum.toFixed(2)}, got $${item.price.toFixed(2)}`,
       }
     }
   }
