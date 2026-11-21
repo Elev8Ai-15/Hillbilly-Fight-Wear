@@ -1,9 +1,9 @@
-# Hillbilly Fightwear - Official Store
+# Hillbilly Fight Wear - Official Store
 
 A full-featured e-commerce store with custom garment builder using Hono framework and Cloudflare Pages.
 
 ## Project Overview
-- **Name**: Hillbilly Fightwear Store
+- **Name**: Hillbilly Fight Wear Store
 - **Goal**: E-commerce platform with custom apparel builder
 - **Features**: Hero slideshow, product grid, custom garment designer with Fabric.js canvas, Stripe checkout, YouTube video embed, comprehensive security hardening
 

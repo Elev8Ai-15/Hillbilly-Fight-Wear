@@ -96,7 +96,7 @@ export function generateShopReceipt(
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Order Confirmation - Hillbilly Fightwear</title>
+  <title>Order Confirmation - Hillbilly Fight Wear</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #f5f5f5; font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f5f5f5; padding: 40px 20px;">
@@ -107,7 +107,7 @@ export function generateShopReceipt(
           <!-- Header -->
           <tr>
             <td style="background: linear-gradient(135deg, #8B0000 0%, #4a0000 100%); padding: 32px; text-align: center;">
-              <h1 style="margin: 0 0 8px; font-size: 24px; color: #ffffff; font-weight: 700; letter-spacing: 2px;">HILLBILLY FIGHTWEAR</h1>
+              <h1 style="margin: 0 0 8px; font-size: 24px; color: #ffffff; font-weight: 700; letter-spacing: 2px;">HILLBILLY FIGHT WEAR</h1>
               <p style="margin: 0; font-size: 14px; color: rgba(255,255,255,0.8); letter-spacing: 1px;">ORDER CONFIRMATION</p>
             </td>
           </tr>
@@ -207,7 +207,7 @@ export function generateShopReceipt(
           <!-- Footer -->
           <tr>
             <td style="padding: 24px 32px; background: #1a1a1a; text-align: center;">
-              <p style="margin: 0 0 8px; font-size: 14px; color: #fff; font-weight: 600; letter-spacing: 1px;">HILLBILLY FIGHTWEAR</p>
+              <p style="margin: 0 0 8px; font-size: 14px; color: #fff; font-weight: 600; letter-spacing: 1px;">HILLBILLY FIGHT WEAR</p>
               <p style="margin: 0 0 16px; font-size: 12px; color: #888;">Official MMA & Combat Sports Apparel</p>
               <table cellpadding="0" cellspacing="0" style="margin: 0 auto;">
                 <tr>
@@ -249,7 +249,7 @@ export function generateShopReceiptPlainText(
     year: 'numeric', month: 'long', day: 'numeric',
   })
 
-  let text = `HILLBILLY FIGHTWEAR - ORDER CONFIRMATION\n`
+  let text = `HILLBILLY FIGHT WEAR - ORDER CONFIRMATION\n`
   text += `${'='.repeat(50)}\n\n`
 
   if (orderInfo.customerName) {
@@ -331,7 +331,7 @@ export function generateBuilderReceipt(
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Custom Order Confirmation - Hillbilly Fightwear</title>
+  <title>Custom Order Confirmation - Hillbilly Fight Wear</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #f5f5f5; font-family: Arial, Helvetica, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f5f5f5; padding: 40px 20px;">
@@ -342,7 +342,7 @@ export function generateBuilderReceipt(
           <!-- Header -->
           <tr>
             <td style="background: linear-gradient(135deg, #8B0000 0%, #4a0000 100%); padding: 32px; text-align: center;">
-              <h1 style="margin: 0 0 8px; font-size: 24px; color: #ffffff; font-weight: 700; letter-spacing: 2px;">HILLBILLY FIGHTWEAR</h1>
+              <h1 style="margin: 0 0 8px; font-size: 24px; color: #ffffff; font-weight: 700; letter-spacing: 2px;">HILLBILLY FIGHT WEAR</h1>
               <p style="margin: 0; font-size: 14px; color: rgba(255,255,255,0.8); letter-spacing: 1px;">CUSTOM ORDER CONFIRMATION</p>
             </td>
           </tr>
@@ -431,7 +431,7 @@ export function generateBuilderReceipt(
           <!-- Footer -->
           <tr>
             <td style="padding: 24px 32px; background: #1a1a1a; text-align: center;">
-              <p style="margin: 0 0 8px; font-size: 14px; color: #fff; font-weight: 600; letter-spacing: 1px;">HILLBILLY FIGHTWEAR</p>
+              <p style="margin: 0 0 8px; font-size: 14px; color: #fff; font-weight: 600; letter-spacing: 1px;">HILLBILLY FIGHT WEAR</p>
               <p style="margin: 0 0 16px; font-size: 12px; color: #888;">Official MMA & Combat Sports Apparel</p>
               <p style="margin: 0; font-size: 11px; color: #555;">
                 Questions? Contact brian@hillbillyfightwear.com

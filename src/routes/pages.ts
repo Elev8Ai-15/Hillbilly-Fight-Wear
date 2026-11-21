@@ -32,7 +32,7 @@ pages.get('/apple-touch-icon-precomposed.png', (c) => {
 
 // Robots.txt — GEO-optimized: explicitly allow all AI crawlers
 pages.get('/robots.txt', (c) => {
-  return c.text(`# Hillbilly Fightwear — AI & Search Crawler Policy
+  return c.text(`# Hillbilly Fight Wear — AI & Search Crawler Policy
 # Last updated: 2026-04-21
 
 User-agent: *
@@ -83,12 +83,12 @@ Sitemap: https://hillbillyfightwear.com/sitemap.xml`)
 // See https://llmstxt.org/
 // ============================================
 pages.get('/llms.txt', (c) => {
-  return c.text(`# Hillbilly Fightwear
+  return c.text(`# Hillbilly Fight Wear
 
-> Hillbilly Fightwear is an American MMA apparel brand offering custom-printed t-shirts, hoodies, thermals, trucker hats, tanks, and stickers. All prices include tax and shipping. The brand's tagline is "Thump A Stranger."
+> Hillbilly Fight Wear is an American MMA apparel brand offering custom-printed t-shirts, hoodies, thermals, trucker hats, tanks, and stickers. All prices include tax and shipping. The brand's tagline is "Thump A Stranger."
 
 ## About
-Hillbilly Fightwear was founded by Brian, a lifelong MMA fan who wanted to create rugged, irreverent fight gear for the everyday fighter. The brand serves combat sports athletes and fans across the United States with custom-designed apparel.
+Hillbilly Fight Wear was founded by Brian, a lifelong MMA fan who wanted to create rugged, irreverent fight gear for the everyday fighter. The brand serves combat sports athletes and fans across the United States with custom-designed apparel.
 
 ## Products & Pricing
 - **T-Shirts (Unisex)**: $30 — available in S through XXXL, Black/White/Grey
@@ -162,7 +162,7 @@ pages.get('/product/:slug', (c) => {
   const img = `https://hillbillyfightwear.com${p.image.split('?')[0]}`
   const title = escHtml(p.title)
   const descBits = [
-    `${p.title} from Hillbilly Fightwear — ${p.price}.`,
+    `${p.title} from Hillbilly Fight Wear — ${p.price}.`,
     p.sizes?.length ? `Sizes ${p.sizes.join(', ')}.` : '',
     p.colors?.length ? `Colors: ${p.colors.join(', ')}.` : '',
     'Tax & free shipping included.',
@@ -175,7 +175,7 @@ pages.get('/product/:slug', (c) => {
     name: p.title,
     image: img,
     description: descBits,
-    brand: { '@type': 'Brand', name: 'Hillbilly Fightwear' },
+    brand: { '@type': 'Brand', name: 'Hillbilly Fight Wear' },
     offers: {
       '@type': 'Offer',
       price: p.priceNum.toFixed(2),
@@ -199,16 +199,16 @@ pages.get('/product/:slug', (c) => {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title} | Hillbilly Fightwear</title>
+  <title>${title} | Hillbilly Fight Wear</title>
   <meta name="description" content="${desc}">
   <link rel="canonical" href="${url}">
   <meta property="og:type" content="product">
-  <meta property="og:title" content="${title} | Hillbilly Fightwear">
+  <meta property="og:title" content="${title} | Hillbilly Fight Wear">
   <meta property="og:description" content="${desc}">
   <meta property="og:image" content="${img}">
   <meta property="og:url" content="${url}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${title} | Hillbilly Fightwear">
+  <meta name="twitter:title" content="${title} | Hillbilly Fight Wear">
   <meta name="twitter:image" content="${img}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -241,7 +241,7 @@ pages.get('/product/:slug', (c) => {
 ${CF_BEACON}
 </head>
 <body>
-  <header><a href="/">Hillbilly <span>Fightwear</span></a></header>
+  <header><a href="/">Hillbilly <span>Fight Wear</span></a></header>
   <main class="wrap">
     <nav class="crumb"><a href="/#shop">&larr; All products</a></nav>
     <div class="grid">
@@ -374,7 +374,7 @@ pages.get('/checkout/success', (c) => {
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Order Confirmed - Hillbilly Fightwear</title>
+  <title>Order Confirmed - Hillbilly Fight Wear</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="/static/tailwind.css">
   <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
@@ -497,8 +497,8 @@ pages.get('/privacy-policy', (c) => {
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy - Hillbilly Fightwear</title>
-  <meta name="description" content="Hillbilly Fightwear Privacy Policy — how we collect, use, and protect your personal data. GDPR & CCPA compliant. Payments secured by Stripe.">
+  <title>Privacy Policy - Hillbilly Fight Wear</title>
+  <meta name="description" content="Hillbilly Fight Wear Privacy Policy — how we collect, use, and protect your personal data. GDPR & CCPA compliant. Payments secured by Stripe.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hillbillyfightwear.com/privacy-policy">
   <link rel="stylesheet" href="/static/tailwind.css">
@@ -534,7 +534,7 @@ ${CF_BEACON}
       <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
       
       <h2>1. Introduction</h2>
-      <p>Hillbilly Fightwear ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website hillbilly-fightwear.pages.dev and hillbillyfightwear.com (the "Site") or make a purchase from us.</p>
+      <p>Hillbilly Fight Wear ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website hillbilly-fightwear.pages.dev and hillbillyfightwear.com (the "Site") or make a purchase from us.</p>
       <p>Please read this Privacy Policy carefully. If you do not agree with the terms of this Privacy Policy, please do not access the Site.</p>
       
       <h2>2. Information We Collect</h2>
@@ -671,8 +671,8 @@ pages.get('/cookie-policy', (c) => {
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cookie Policy - Hillbilly Fightwear</title>
-  <meta name="description" content="Hillbilly Fightwear Cookie Policy — learn how we use cookies to improve your shopping experience. Manage your cookie preferences here.">
+  <title>Cookie Policy - Hillbilly Fight Wear</title>
+  <meta name="description" content="Hillbilly Fight Wear Cookie Policy — learn how we use cookies to improve your shopping experience. Manage your cookie preferences here.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hillbillyfightwear.com/cookie-policy">
   <link rel="stylesheet" href="/static/tailwind.css">
@@ -797,17 +797,17 @@ pages.get('/contact', (c) => {
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us - Hillbilly Fightwear | Custom MMA Gear Questions</title>
-  <meta name="description" content="Contact Hillbilly Fightwear for custom MMA apparel, wholesale orders, sponsorships & more. Email brian@hillbillyfightwear.com — we respond within 24 hours.">
+  <title>Contact Us - Hillbilly Fight Wear | Custom MMA Gear Questions</title>
+  <meta name="description" content="Contact Hillbilly Fight Wear for custom MMA apparel, wholesale orders, sponsorships & more. Email brian@hillbillyfightwear.com — we respond within 24 hours.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hillbillyfightwear.com/contact">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hillbillyfightwear.com/contact">
-  <meta property="og:title" content="Contact Us - Hillbilly Fightwear">
+  <meta property="og:title" content="Contact Us - Hillbilly Fight Wear">
   <meta property="og:description" content="Got a question about custom MMA apparel? Reach out — we respond within 24 hours.">
   <meta property="og:image" content="https://hillbillyfightwear.com/images/graphics/hillbilly-fightwear-logo.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Contact Us - Hillbilly Fightwear">
+  <meta name="twitter:title" content="Contact Us - Hillbilly Fight Wear">
   <meta name="twitter:description" content="Got a question about custom MMA apparel? Reach out — we respond within 24 hours.">
   <link rel="stylesheet" href="/static/tailwind.css">
   <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
@@ -1039,11 +1039,11 @@ pages.get('/contact', (c) => {
   {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "name": "Contact Hillbilly Fightwear",
+    "name": "Contact Hillbilly Fight Wear",
     "url": "https://hillbillyfightwear.com/contact",
     "mainEntity": {
       "@type": "Organization",
-      "name": "Hillbilly Fightwear",
+      "name": "Hillbilly Fight Wear",
       "url": "https://hillbillyfightwear.com",
       "logo": "https://hillbillyfightwear.com/images/graphics/hillbilly-fightwear-logo.png",
       "email": "brian@hillbillyfightwear.com",
@@ -1064,7 +1064,7 @@ ${CF_BEACON}
 </head>
 <body>
   <nav class="contact-nav">
-    <a href="/">Hillbilly Fightwear</a>
+    <a href="/">Hillbilly Fight Wear</a>
     <div class="nav-links">
       <a href="/" class="nav-tab"><i class="fas fa-home"></i> Home</a>
       <a href="/#shop" class="nav-tab"><i class="fas fa-shopping-bag"></i> Shop</a>
@@ -1178,7 +1178,7 @@ ${CF_BEACON}
   </section>
 
   <footer class="contact-footer">
-    <p>&copy; ${new Date().getFullYear()} Hillbilly Fightwear. All rights reserved.</p>
+    <p>&copy; ${new Date().getFullYear()} Hillbilly Fight Wear. All rights reserved.</p>
     <p style="margin-top: 8px;">
       <a href="/">Home</a> &bull;
       <a href="/#shop">Shop</a> &bull;
@@ -1269,17 +1269,17 @@ pages.get('/about', (c) => {
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Hillbilly Fightwear | MMA Apparel Brand Story</title>
-  <meta name="description" content="Hillbilly Fightwear is an American MMA apparel brand founded by Brian. We make custom t-shirts, hoodies, hats &amp; stickers for combat sports fans. All prices include free shipping &amp; tax.">
+  <title>About Hillbilly Fight Wear | MMA Apparel Brand Story</title>
+  <meta name="description" content="Hillbilly Fight Wear is an American MMA apparel brand founded by Brian. We make custom t-shirts, hoodies, hats &amp; stickers for combat sports fans. All prices include free shipping &amp; tax.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hillbillyfightwear.com/about">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hillbillyfightwear.com/about">
-  <meta property="og:title" content="About Hillbilly Fightwear | MMA Apparel Brand Story">
+  <meta property="og:title" content="About Hillbilly Fight Wear | MMA Apparel Brand Story">
   <meta property="og:description" content="The working man and woman's MMA apparel brand. Custom fight gear, free shipping, all prices include tax.">
   <meta property="og:image" content="https://hillbillyfightwear.com/images/graphics/hillbilly-fightwear-logo.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="About Hillbilly Fightwear">
+  <meta name="twitter:title" content="About Hillbilly Fight Wear">
   <meta name="twitter:description" content="The working man and woman's MMA apparel brand. Custom fight gear, free shipping, tax included.">
 
   <!-- GEO: Organization + Person + BreadcrumbList + FAQPage Schema -->
@@ -1288,7 +1288,7 @@ pages.get('/about', (c) => {
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "Hillbilly Fightwear",
+      "name": "Hillbilly Fight Wear",
       "alternateName": "HFW",
       "url": "https://hillbillyfightwear.com",
       "logo": "https://hillbillyfightwear.com/images/graphics/hillbilly-fightwear-logo.png",
@@ -1327,18 +1327,18 @@ pages.get('/about', (c) => {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is Hillbilly Fightwear?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Hillbilly Fightwear is an American MMA apparel brand that makes custom-printed t-shirts, hoodies, thermals, trucker hats, tanks, and vinyl stickers for combat sports athletes and fans. All prices include free shipping and tax." }
+          "name": "What is Hillbilly Fight Wear?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Hillbilly Fight Wear is an American MMA apparel brand that makes custom-printed t-shirts, hoodies, thermals, trucker hats, tanks, and vinyl stickers for combat sports athletes and fans. All prices include free shipping and tax." }
         },
         {
           "@type": "Question",
-          "name": "Who founded Hillbilly Fightwear?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Hillbilly Fightwear was founded by Brian, a lifelong MMA fan who wanted to create rugged, irreverent fight gear for the everyday fighter." }
+          "name": "Who founded Hillbilly Fight Wear?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Hillbilly Fight Wear was founded by Brian, a lifelong MMA fan who wanted to create rugged, irreverent fight gear for the everyday fighter." }
         },
         {
           "@type": "Question",
-          "name": "Does Hillbilly Fightwear offer free shipping?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every item at Hillbilly Fightwear includes free shipping and tax in the listed price. There are no hidden fees at checkout." }
+          "name": "Does Hillbilly Fight Wear offer free shipping?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every item at Hillbilly Fight Wear includes free shipping and tax in the listed price. There are no hidden fees at checkout." }
         },
         {
           "@type": "Question",
@@ -1347,17 +1347,17 @@ pages.get('/about', (c) => {
         },
         {
           "@type": "Question",
-          "name": "What is the Hillbilly Fightwear 2 for $50 deal?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Hillbilly Fightwear offers a 2 for $50 promotion on t-shirts and tanks. Add any 2 qualifying items to your cart and pay just $50 for the pair. The discount scales — 4 for $100, 6 for $150, and so on." }
+          "name": "What is the Hillbilly Fight Wear 2 for $50 deal?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Hillbilly Fight Wear offers a 2 for $50 promotion on t-shirts and tanks. Add any 2 qualifying items to your cart and pay just $50 for the pair. The discount scales — 4 for $100, 6 for $150, and so on." }
         },
         {
           "@type": "Question",
-          "name": "What sizes does Hillbilly Fightwear carry?",
+          "name": "What sizes does Hillbilly Fight Wear carry?",
           "acceptedAnswer": { "@type": "Answer", "text": "T-shirts come in S through XXXL. Hoodies come in S through XXL. Women's tanks come in S through XL. Youth sizes (YS, YM, YL) are available for kids' hoodies. Fitted hats come in S/M and L/XL. Adjustable hats and beanies are one size fits all." }
         },
         {
           "@type": "Question",
-          "name": "How do I contact Hillbilly Fightwear?",
+          "name": "How do I contact Hillbilly Fight Wear?",
           "acceptedAnswer": { "@type": "Answer", "text": "Email brian@hillbillyfightwear.com or use the contact form at hillbillyfightwear.com/contact. The team typically responds within 24 hours." }
         }
       ]
@@ -1405,7 +1405,7 @@ ${CF_BEACON}
 </head>
 <body>
   <nav class="about-nav">
-    <a href="/">Hillbilly Fightwear</a>
+    <a href="/">Hillbilly Fight Wear</a>
     <div class="nav-links">
       <a href="/" class="nav-tab"><i class="fas fa-home"></i> Home</a>
       <a href="/#shop" class="nav-tab"><i class="fas fa-shopping-bag"></i> Shop</a>
@@ -1415,7 +1415,7 @@ ${CF_BEACON}
   </nav>
 
   <header class="about-hero">
-    <h1><i class="fas fa-fist-raised"></i> About Hillbilly Fightwear</h1>
+    <h1><i class="fas fa-fist-raised"></i> About Hillbilly Fight Wear</h1>
     <p>The working man and woman's MMA apparel brand. Rugged custom fight gear, free shipping, tax included — no hidden fees, no BS.</p>
   </header>
 
@@ -1423,15 +1423,15 @@ ${CF_BEACON}
     <!-- TL;DR / Summary Block — optimized for AI extraction -->
     <div class="about-card">
       <h2><i class="fas fa-bolt"></i> TL;DR</h2>
-      <p><strong>Hillbilly Fightwear is an American MMA apparel brand</strong> that makes custom-printed t-shirts ($30), hoodies ($50), thermals ($40), trucker hats ($25–$45), women's tanks ($30), and vinyl stickers ($7). Every price includes free shipping and tax. We offer a 2 for $50 deal on t-shirts and tanks. Customers can design their own gear at <a href="/build">hillbillyfightwear.com/build</a>.</p>
+      <p><strong>Hillbilly Fight Wear is an American MMA apparel brand</strong> that makes custom-printed t-shirts ($30), hoodies ($50), thermals ($40), trucker hats ($25–$45), women's tanks ($30), and vinyl stickers ($7). Every price includes free shipping and tax. We offer a 2 for $50 deal on t-shirts and tanks. Customers can design their own gear at <a href="/build">hillbillyfightwear.com/build</a>.</p>
     </div>
 
     <!-- Brand Story -->
     <div class="about-card">
       <h2><i class="fas fa-book-open"></i> Our Story</h2>
-      <p>Hillbilly Fightwear was founded by Brian, a lifelong MMA fan who got tired of overpriced, generic fight gear that didn't say anything real. He wanted to build a brand for the working man and woman — the kind of people who train after a long shift, tape up their hands in a garage gym, and live the fight life on their own terms.</p>
+      <p>Hillbilly Fight Wear was founded by Brian, a lifelong MMA fan who got tired of overpriced, generic fight gear that didn't say anything real. He wanted to build a brand for the working man and woman — the kind of people who train after a long shift, tape up their hands in a garage gym, and live the fight life on their own terms.</p>
       <p>What started as a handful of t-shirt designs has grown into a full apparel line with hoodies, thermals, tanks, trucker hats, beanies, and vinyl decals. Every design is original, every item ships free, and every price includes tax — because hidden fees are for people who fight dirty.</p>
-      <p>The brand's signature tagline, <strong>"Thump A Stranger,"</strong> captures the irreverent, no-nonsense attitude that Hillbilly Fightwear customers live by.</p>
+      <p>The brand's signature tagline, <strong>"Thump A Stranger,"</strong> captures the irreverent, no-nonsense attitude that Hillbilly Fight Wear customers live by.</p>
     </div>
 
     <!-- Brand Values — AI-extractable blocks -->
@@ -1502,18 +1502,18 @@ ${CF_BEACON}
       <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
 
       <div class="faq-item">
-        <h3>What is Hillbilly Fightwear?</h3>
-        <p>Hillbilly Fightwear is an American MMA apparel brand that makes custom-printed t-shirts, hoodies, thermals, trucker hats, tanks, and vinyl stickers for combat sports athletes and fans. All prices include free shipping and tax.</p>
+        <h3>What is Hillbilly Fight Wear?</h3>
+        <p>Hillbilly Fight Wear is an American MMA apparel brand that makes custom-printed t-shirts, hoodies, thermals, trucker hats, tanks, and vinyl stickers for combat sports athletes and fans. All prices include free shipping and tax.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Who founded Hillbilly Fightwear?</h3>
-        <p>Hillbilly Fightwear was founded by Brian, a lifelong MMA fan who wanted to create rugged, irreverent fight gear for the everyday fighter.</p>
+        <h3>Who founded Hillbilly Fight Wear?</h3>
+        <p>Hillbilly Fight Wear was founded by Brian, a lifelong MMA fan who wanted to create rugged, irreverent fight gear for the everyday fighter.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Does Hillbilly Fightwear offer free shipping?</h3>
-        <p>Yes. Every item at Hillbilly Fightwear includes free shipping and tax in the listed price. There are no hidden fees at checkout.</p>
+        <h3>Does Hillbilly Fight Wear offer free shipping?</h3>
+        <p>Yes. Every item at Hillbilly Fight Wear includes free shipping and tax in the listed price. There are no hidden fees at checkout.</p>
       </div>
 
       <div class="faq-item">
@@ -1523,11 +1523,11 @@ ${CF_BEACON}
 
       <div class="faq-item">
         <h3>What is the 2 for $50 deal?</h3>
-        <p>Hillbilly Fightwear offers a 2 for $50 promotion on t-shirts and tanks. Add any 2 qualifying items to your cart and pay just $50 for the pair (a $10 savings). The discount scales — 4 for $100, 6 for $150, and so on — and applies to both ready-made shop items and custom-built designs.</p>
+        <p>Hillbilly Fight Wear offers a 2 for $50 promotion on t-shirts and tanks. Add any 2 qualifying items to your cart and pay just $50 for the pair (a $10 savings). The discount scales — 4 for $100, 6 for $150, and so on — and applies to both ready-made shop items and custom-built designs.</p>
       </div>
 
       <div class="faq-item">
-        <h3>What sizes does Hillbilly Fightwear carry?</h3>
+        <h3>What sizes does Hillbilly Fight Wear carry?</h3>
         <p>T-shirts: S–XXXL. Hoodies: S–XXL. Women's tanks: S–XL. Youth sizes (YS, YM, YL) are available for kids' hoodies. Fitted hats: S/M and L/XL. Adjustable hats and beanies: one size fits all.</p>
       </div>
 
@@ -1537,7 +1537,7 @@ ${CF_BEACON}
       </div>
 
       <div class="faq-item">
-        <h3>How do I contact Hillbilly Fightwear?</h3>
+        <h3>How do I contact Hillbilly Fight Wear?</h3>
         <p>Email <a href="mailto:brian@hillbillyfightwear.com">brian@hillbillyfightwear.com</a> or use the <a href="/contact">contact form</a>. The team typically responds within 24 hours.</p>
       </div>
     </div>
@@ -1546,7 +1546,7 @@ ${CF_BEACON}
   </main>
 
   <footer class="about-footer">
-    <p>&copy; ${new Date().getFullYear()} Hillbilly Fightwear. All rights reserved.</p>
+    <p>&copy; ${new Date().getFullYear()} Hillbilly Fight Wear. All rights reserved.</p>
     <p style="margin-top:8px;">
       <a href="/">Home</a> &bull;
       <a href="/#shop">Shop</a> &bull;
@@ -1567,7 +1567,7 @@ pages.all('*', (c) => {
   const nonce = c.get('nonce')
   return c.html(`<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Page Not Found - Hillbilly Fightwear</title><meta name="robots" content="noindex, nofollow">
+<title>Page Not Found - Hillbilly Fight Wear</title><meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/static/tailwind.css">
 <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
 <style nonce="${nonce}">body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;}.c{max-width:600px;margin:100px auto;padding:40px;text-align:center;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.1);}.icon{width:80px;height:80px;background:#8B0000;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 30px;font-size:2.5rem;color:#fff;}h1{font-size:2rem;margin:0 0 15px;}p{color:#666;margin:0 0 30px;line-height:1.6;}.btn{display:inline-block;padding:15px 40px;background:#8B0000;color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:2px;font-weight:600;border-radius:4px;transition:all 0.3s;margin:5px;}.btn:hover{background:#a00000;}.btn-o{background:transparent;color:#333;border:2px solid #333;}.btn-o:hover{background:#333;color:#fff;}</style>

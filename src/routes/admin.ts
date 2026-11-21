@@ -73,7 +73,7 @@ admin.get('/login', (c) => {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Login | Hillbilly Fightwear</title>
+  <title>Admin Login | Hillbilly Fight Wear</title>
   <meta name="robots" content="noindex, nofollow">
   <script src="https://cdn.tailwindcss.com" nonce="${nonce}"></script>
   <script nonce="${nonce}">
@@ -85,7 +85,7 @@ admin.get('/login', (c) => {
 <body class="bg-dark min-h-screen flex items-center justify-center">
   <div class="bg-zinc-900 rounded-xl p-8 w-full max-w-sm shadow-2xl border border-zinc-800">
     <div class="text-center mb-6">
-      <h1 class="text-2xl font-bold text-white tracking-wider">HILLBILLY FIGHTWEAR</h1>
+      <h1 class="text-2xl font-bold text-white tracking-wider">HILLBILLY FIGHT WEAR</h1>
       <p class="text-zinc-500 text-sm mt-1">Admin Dashboard</p>
     </div>
     ${error}
@@ -443,7 +443,7 @@ admin.get('/', async (c) => {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard | Hillbilly Fightwear</title>
+  <title>Admin Dashboard | Hillbilly Fight Wear</title>
   <meta name="robots" content="noindex, nofollow">
   <script src="https://cdn.tailwindcss.com" nonce="${nonce}"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js" nonce="${nonce}"></script>
@@ -470,7 +470,7 @@ admin.get('/', async (c) => {
   <header class="bg-zinc-900 border-b border-zinc-800 sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <h1 class="text-lg font-bold tracking-wider">HILLBILLY FIGHTWEAR</h1>
+        <h1 class="text-lg font-bold tracking-wider">HILLBILLY FIGHT WEAR</h1>
         <span class="bg-brand/20 text-red-400 text-xs px-2 py-0.5 rounded-full font-medium">ADMIN</span>
       </div>
       <div class="flex items-center gap-4">
@@ -649,7 +649,7 @@ admin.get('/', async (c) => {
   </main>
 
   <footer class="max-w-7xl mx-auto px-4 py-6 text-center">
-    <p class="text-zinc-700 text-xs">Hillbilly Fightwear Admin Dashboard &middot; Data from Stripe &amp; Cloudflare APIs</p>
+    <p class="text-zinc-700 text-xs">Hillbilly Fight Wear Admin Dashboard &middot; Data from Stripe &amp; Cloudflare APIs</p>
   </footer>
 
   <script nonce="${nonce}">

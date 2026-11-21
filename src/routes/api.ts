@@ -57,7 +57,7 @@ function isOwner(c: any): boolean {
 // OWNER EMAIL — all purchase invoices are sent here
 // ============================================
 const OWNER_EMAIL = 'brian@hillbillyfightwear.com'
-const OWNER_NAME = 'Brian - Hillbilly Fightwear'
+const OWNER_NAME = 'Brian - Hillbilly Fight Wear'
 const NOREPLY_EMAIL = 'noreply@hillbillyfightwear.com'
 
 // ============================================
@@ -88,7 +88,7 @@ async function sendEmail(resendApiKey: string | undefined, options: {
   }
 
   try {
-    const fromField = options.from || { email: NOREPLY_EMAIL, name: 'Hillbilly Fightwear' }
+    const fromField = options.from || { email: NOREPLY_EMAIL, name: 'Hillbilly Fight Wear' }
 
     const payload: any = {
       from: `${fromField.name} <${fromField.email}>`,
@@ -134,7 +134,7 @@ async function sendEmail(resendApiKey: string | undefined, options: {
  * Owner gets a copy of every purchase. Customer gets their confirmation.
  */
 async function sendOrderReceiptEmails(resendApiKey: string | undefined, orderInfo: OrderInfo, htmlReceipt: string, textReceipt: string): Promise<{ ownerSent: boolean; customerSent: boolean }> {
-  const subject = `Order Confirmed: ${orderInfo.orderId} - Hillbilly Fightwear`
+  const subject = `Order Confirmed: ${orderInfo.orderId} - Hillbilly Fight Wear`
 
   // 1. Send to OWNER (brian@hillbillyfightwear.com) — full invoice copy
   const ownerSubject = `[NEW ORDER] ${orderInfo.orderId} - $${orderInfo.orderTotal || '??'} from ${orderInfo.customerName || orderInfo.customerEmail || 'Customer'}`
@@ -152,8 +152,8 @@ async function sendOrderReceiptEmails(resendApiKey: string | undefined, orderInf
   if (orderInfo.customerEmail && orderInfo.customerEmail !== 'demo@example.com') {
     customerResult = await sendEmail(resendApiKey, {
       to: [{ email: orderInfo.customerEmail, name: orderInfo.customerName || 'Valued Customer' }],
-      from: { email: NOREPLY_EMAIL, name: 'Hillbilly Fightwear' },
-      replyTo: { email: OWNER_EMAIL, name: 'Hillbilly Fightwear Support' },
+      from: { email: NOREPLY_EMAIL, name: 'Hillbilly Fight Wear' },
+      replyTo: { email: OWNER_EMAIL, name: 'Hillbilly Fight Wear Support' },
       subject,
       html: htmlReceipt,
       text: textReceipt,
@@ -877,7 +877,7 @@ api.post('/stripe/webhook', webhookLimit, async (c) => {
       try {
         const builderPricing = JSON.parse(result.session.metadata.pricing_json)
         const htmlReceipt = generateBuilderReceipt(result.orderInfo, builderPricing)
-        const textReceipt = `HILLBILLY FIGHTWEAR - CUSTOM ORDER CONFIRMATION\n${'='.repeat(50)}\n\nOrder: ${result.orderInfo.orderId}\nGarment: ${builderPricing.garmentName} (${builderPricing.size}, ${builderPricing.color})\nGraphic: ${builderPricing.primaryGraphic?.name || 'N/A'}\nTotal: $${builderPricing.total?.toFixed(2) || totalStr}\n\nQuestions? Contact brian@hillbillyfightwear.com`
+        const textReceipt = `HILLBILLY FIGHT WEAR - CUSTOM ORDER CONFIRMATION\n${'='.repeat(50)}\n\nOrder: ${result.orderInfo.orderId}\nGarment: ${builderPricing.garmentName} (${builderPricing.size}, ${builderPricing.color})\nGraphic: ${builderPricing.primaryGraphic?.name || 'N/A'}\nTotal: $${builderPricing.total?.toFixed(2) || totalStr}\n\nQuestions? Contact brian@hillbillyfightwear.com`
         const emailResult = await sendOrderReceiptEmails(resendKey, result.orderInfo, htmlReceipt, textReceipt)
         emailsSent = emailResult.ownerSent || emailResult.customerSent
       } catch (e) {
@@ -951,7 +951,7 @@ api.post('/send-receipt', strictLimit, async (c) => {
     if (orderSource === 'hillbilly-fightwear-builder' && result.session.metadata?.pricing_json) {
       const builderPricing = JSON.parse(result.session.metadata.pricing_json)
       const htmlReceipt = generateBuilderReceipt(result.orderInfo, builderPricing)
-      const textReceipt = `HILLBILLY FIGHTWEAR - CUSTOM ORDER CONFIRMATION\n${'='.repeat(50)}\n\nOrder: ${result.orderInfo.orderId}\nTotal: $${builderPricing.total?.toFixed(2) || totalStr}\n\nContact brian@hillbillyfightwear.com`
+      const textReceipt = `HILLBILLY FIGHT WEAR - CUSTOM ORDER CONFIRMATION\n${'='.repeat(50)}\n\nOrder: ${result.orderInfo.orderId}\nTotal: $${builderPricing.total?.toFixed(2) || totalStr}\n\nContact brian@hillbillyfightwear.com`
       const emailResult = await sendOrderReceiptEmails(resendKey, result.orderInfo, htmlReceipt, textReceipt)
       emailsSent = emailResult.ownerSent || emailResult.customerSent
     } else if (result.pricing) {
@@ -1027,7 +1027,7 @@ ${message}
 
 ================================
 Submitted: ${new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })} ET
-From: Hillbilly Fightwear Website Contact Form
+From: Hillbilly Fight Wear Website Contact Form
   `.trim()
 
   // Send contact form via Resend API
@@ -1036,7 +1036,7 @@ From: Hillbilly Fightwear Website Contact Form
 <body style="font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px;">
   <div style="max-width: 600px; margin: 0 auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
     <div style="background: #1a1a1a; color: #fff; padding: 25px; text-align: center;">
-      <h1 style="margin: 0; font-size: 1.5rem; letter-spacing: 2px;">HILLBILLY FIGHTWEAR</h1>
+      <h1 style="margin: 0; font-size: 1.5rem; letter-spacing: 2px;">HILLBILLY FIGHT WEAR</h1>
       <p style="margin: 5px 0 0; color: #8B0000; font-size: 0.9rem;">New Contact Form Submission</p>
     </div>
     <div style="padding: 30px;">

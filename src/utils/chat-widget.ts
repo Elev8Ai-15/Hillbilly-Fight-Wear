@@ -3,8 +3,8 @@
 export function chatWidget(nonce: string): string {
   return `<div id="hfwChat">
   <button id="hfwChatBtn" aria-label="Chat with us" title="Chat with us">&#128172;</button>
-  <div id="hfwChatPanel" role="dialog" aria-label="Chat with Hillbilly Fightwear">
-    <div id="hfwChatHead">Merica &mdash; Hillbilly Fightwear<button id="hfwChatClose" aria-label="Close chat">&times;</button></div>
+  <div id="hfwChatPanel" role="dialog" aria-label="Chat with Hillbilly Fight Wear">
+    <div id="hfwChatHead">Merica &mdash; Hillbilly Fight Wear<button id="hfwChatClose" aria-label="Close chat">&times;</button></div>
     <div id="hfwChatMsgs" aria-live="polite"></div>
     <form id="hfwChatForm">
       <input id="hfwChatInput" type="text" maxlength="500" placeholder="Ask about sizes, gear, shipping..." autocomplete="off">
