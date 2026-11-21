@@ -7,7 +7,7 @@
 import { Hono } from 'hono'
 import { GA4_ID, CF_BEACON } from '../utils/analytics'
 import { chatWidget } from '../utils/chat-widget'
-import { shopProducts, productSlug } from '../data/catalog'
+import { shopProducts, productSlug, graphics } from '../data/catalog'
 import { escHtml } from '../utils/html'
 
 type Variables = {
@@ -108,7 +108,7 @@ Hillbilly Fightwear was founded by Brian, a lifelong MMA fan who wanted to creat
 - Free sticker with every hat or hoodie purchase
 
 ## Custom Builder
-Customers can design their own apparel at /build. Choose a garment type, pick from 20+ original graphics, select front/back placement, choose size and color, and order directly. The builder supports real-time preview.
+Customers can design their own apparel at /build. Choose a garment type, pick from ${graphics.length} original graphics, select front/back placement, choose size and color, and order directly. The builder supports real-time preview.
 
 ## Popular Graphics
 - Human Cockfighter — the brand's signature rooster design
@@ -122,7 +122,7 @@ Customers can design their own apparel at /build. Choose a garment type, pick fr
 ## Contact
 - Email: brian@hillbillyfightwear.com
 - Website: https://hillbillyfightwear.com
-- Facebook: https://www.facebook.com/hillbillyfightwear
+- Facebook: https://www.facebook.com/profile.php?id=100063347762281
 - Instagram: https://www.instagram.com/hillbillyfightwear
 - Podcast: The Human Cockfighter Podcast on Spotify/Anchor
 
@@ -310,10 +310,11 @@ for (const path of ['/products', '/products/*', '/collections', '/collections/*'
 pages.get('/sitemap.xml', (c) => {
   // Real content-change date, not request time — new Date() told Google the
   // whole site changed daily, which erodes crawl trust
-  const now = '2026-08-13'
+  const now = '2026-11-21'  // bump when /, /build, /contact or /about content changes
+  const productsLastmod = '2026-11-10'  // last src/data/catalog.ts change; bump with it
   const productUrls = shopProducts.map((p) => `  <url>
     <loc>https://hillbillyfightwear.com/product/${productSlug(p)}</loc>
-    <lastmod>${now}</lastmod>
+    <lastmod>${productsLastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>`).join('\n')
@@ -1029,7 +1030,36 @@ pages.get('/contact', (c) => {
     .contact-footer p { margin: 0; font-size: 0.85rem; color: #999; }
     .contact-footer a { color: #8B0000; text-decoration: none; }
     .contact-footer a:hover { text-decoration: underline; }
+    .contact-help { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    .contact-help .contact-info-card { height: auto; }
+    .contact-help ul { margin: 0; padding-left: 20px; color: #444; line-height: 1.7; }
+    .contact-help a { color: #8B0000; font-weight: 600; }
   </style>
+  <script type="application/ld+json" nonce="${nonce}">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Hillbilly Fightwear",
+    "url": "https://hillbillyfightwear.com/contact",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "Hillbilly Fightwear",
+      "url": "https://hillbillyfightwear.com",
+      "logo": "https://hillbillyfightwear.com/images/graphics/hillbilly-fightwear-logo.png",
+      "email": "brian@hillbillyfightwear.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "brian@hillbillyfightwear.com",
+        "availableLanguage": "English"
+      },
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=100063347762281",
+        "https://www.instagram.com/hillbillyfightwear"
+      ]
+    }
+  }
+  </script>
 ${CF_BEACON}
 </head>
 <body>
@@ -1127,12 +1157,25 @@ ${CF_BEACON}
       </div>
       
       <div class="social-links">
-        <a href="https://www.facebook.com/hillbillyfightwear" target="_blank" rel="noopener" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.facebook.com/profile.php?id=100063347762281" target="_blank" rel="noopener" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
         <a href="https://www.instagram.com/hillbillyfightwear" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         <a href="https://anchor.fm/hillbillyfightwear" target="_blank" rel="noopener" class="social-link" aria-label="Podcast"><i class="fas fa-podcast"></i></a>
       </div>
     </div>
   </div>
+
+  <section class="contact-help">
+    <div class="contact-info-card">
+      <h2>What We Can Help With</h2>
+      <ul>
+        <li><strong>Custom gear:</strong> design your own on the <a href="/build">Build Y'Own</a> page. Pick a t-shirt, hoodie, thermal, tank or hat, choose from ${graphics.length} original graphics, and print on the front or the back.</li>
+        <li><strong>Pricing:</strong> every price includes tax and free shipping. T-shirts and tanks are 2 for $50.</li>
+        <li><strong>Wholesale and bulk orders:</strong> choose "Wholesale / Bulk Order" in the form above and tell us what you need.</li>
+        <li><strong>Sponsorships:</strong> choose "Sponsorship" and tell us about your fighter, gym or event.</li>
+        <li><strong>Order questions:</strong> choose "Order Question" or email <a href="mailto:brian@hillbillyfightwear.com">brian@hillbillyfightwear.com</a>.</li>
+      </ul>
+    </div>
+  </section>
 
   <footer class="contact-footer">
     <p>&copy; ${new Date().getFullYear()} Hillbilly Fightwear. All rights reserved.</p>
@@ -1265,7 +1308,7 @@ pages.get('/about', (c) => {
         "availableLanguage": "English"
       },
       "sameAs": [
-        "https://www.facebook.com/hillbillyfightwear",
+        "https://www.facebook.com/profile.php?id=100063347762281",
         "https://www.instagram.com/hillbillyfightwear",
         "https://anchor.fm/hillbillyfightwear"
       ]
@@ -1300,7 +1343,7 @@ pages.get('/about', (c) => {
         {
           "@type": "Question",
           "name": "Can I design my own custom MMA apparel?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Build Y'Own custom builder at hillbillyfightwear.com/build lets you pick a garment, choose from 20+ original graphics, select front or back placement, and preview your design in real time before ordering." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Build Y'Own custom builder at hillbillyfightwear.com/build lets you pick a garment, choose from ${graphics.length} original graphics, select front or back placement, and preview your design in real time before ordering." }
         },
         {
           "@type": "Question",
@@ -1408,7 +1451,7 @@ ${CF_BEACON}
         <div class="value-item">
           <i class="fas fa-paint-brush"></i>
           <h3>Custom Builder</h3>
-          <p>Design your own apparel with 20+ graphics, multiple garments, and real-time preview.</p>
+          <p>Design your own apparel with ${graphics.length} graphics, multiple garments, and real-time preview.</p>
         </div>
         <div class="value-item">
           <i class="fas fa-tags"></i>
@@ -1475,7 +1518,7 @@ ${CF_BEACON}
 
       <div class="faq-item">
         <h3>Can I design my own custom MMA apparel?</h3>
-        <p>Yes. The <a href="/build">Build Y'Own</a> custom builder lets you pick a garment type (t-shirt, hoodie, thermal, tank, or hat), choose from 20+ original graphics, select front or back placement, pick your size and color, and preview your design in real time before ordering.</p>
+        <p>Yes. The <a href="/build">Build Y'Own</a> custom builder lets you pick a garment type (t-shirt, hoodie, thermal, tank, or hat), choose from ${graphics.length} original graphics, select front or back placement, pick your size and color, and preview your design in real time before ordering.</p>
       </div>
 
       <div class="faq-item">

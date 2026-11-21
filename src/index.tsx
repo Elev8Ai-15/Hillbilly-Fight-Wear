@@ -345,7 +345,7 @@ app.get('/', (c) => {
       {
         "@type": "Question",
         "name": "Can I design my own custom MMA apparel?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Build Y'Own custom builder at hillbillyfightwear.com/build lets you pick a garment, choose from 20+ original graphics, select front or back placement, and preview your design in real time before ordering." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Build Y'Own custom builder at hillbillyfightwear.com/build lets you pick a garment, choose from ${graphics.length} original graphics, select front or back placement, and preview your design in real time before ordering." }
       },
       {
         "@type": "Question",
@@ -1969,7 +1969,7 @@ ${CF_BEACON}
       </div>
       <div style="border-bottom: 1px solid #eee; padding: 18px 0;">
         <h3 style="font-size: 1.05rem; color: #333; margin: 0 0 8px;">Can I design my own custom MMA apparel?</h3>
-        <p style="color: #555; line-height: 1.7; margin: 0;">Yes. Visit the <a href="/build" style="color: #8B0000; font-weight: 600;">Build Y'Own</a> page to design custom gear. Choose from t-shirts, hoodies, thermals, tanks, or hats, pick from 20+ original graphics, select front or back placement, choose your size and color, and preview your design in real time before ordering.</p>
+        <p style="color: #555; line-height: 1.7; margin: 0;">Yes. Visit the <a href="/build" style="color: #8B0000; font-weight: 600;">Build Y'Own</a> page to design custom gear. Choose from t-shirts, hoodies, thermals, tanks, or hats, pick from ${graphics.length} original graphics, select front or back placement, choose your size and color, and preview your design in real time before ordering.</p>
       </div>
       <div style="border-bottom: 1px solid #eee; padding: 18px 0;">
         <h3 style="font-size: 1.05rem; color: #333; margin: 0 0 8px;">What is the 2 for $50 deal?</h3>
@@ -3256,7 +3256,16 @@ app.get('/build', (c) => {
       "name": "Build Y'Own Custom MMA Gear",
       "description": "Design your own custom MMA t-shirts, hoodies, thermals & trucker hats with Hillbilly Fightwear.",
       "url": "https://hillbillyfightwear.com/build",
-      "isPartOf": { "@type": "WebSite", "name": "Hillbilly Fightwear", "url": "https://hillbillyfightwear.com" }
+      "isPartOf": { "@type": "WebSite", "name": "Hillbilly Fightwear", "url": "https://hillbillyfightwear.com" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Hillbilly Fightwear",
+        "url": "https://hillbillyfightwear.com",
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100063347762281",
+          "https://www.instagram.com/hillbillyfightwear"
+        ]
+      }
     },
     {
       "@context": "https://schema.org",
