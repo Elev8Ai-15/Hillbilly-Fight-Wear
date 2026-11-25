@@ -3049,9 +3049,11 @@ ${CF_BEACON}
       modalState.step = step;
       var mc = document.getElementById('modalContent');
       
-      // Shop Now: always use the catalog product photos (no color-based preview changes)
+      // Shop Now: catalog product photos; once a colour is picked, that colour's photo (colorImages)
       var viewKey = modalState.modalView || 'front';
       var previewImg = (viewKey === 'back' && product.backImage) ? product.backImage : product.image;
+      var ci = product.colorImages && modalState.selectedColor && product.colorImages[modalState.selectedColor];
+      if (ci) previewImg = (viewKey === 'back' && ci.back) ? ci.back : (viewKey === 'back' ? previewImg : ci.front);
       
       // Show front/back toggle when product has a backImage
       var viewToggleHtml = '';

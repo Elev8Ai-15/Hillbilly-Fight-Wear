@@ -246,8 +246,8 @@ ${CF_BEACON}
     <nav class="crumb"><a href="/#shop">&larr; All products</a></nav>
     <div class="grid">
       <div class="imgs">
-        <img src="${p.image}" alt="${title}" width="600">
-        ${p.backImage ? `<img src="${p.backImage}" alt="${title} - back" width="600" loading="lazy">` : ''}
+        <img id="imgFront" src="${p.image}" alt="${title}" width="600">
+        ${p.backImage ? `<img id="imgBack" src="${p.backImage}" alt="${title} - back" width="600" loading="lazy">` : ''}
       </div>
       <div>
         <h1>${title}</h1>
@@ -264,6 +264,17 @@ ${CF_BEACON}
   <script nonce="${nonce}">
     (function() {
       var product = ${JSON.stringify({ id: p.id, title: p.title, priceNum: p.priceNum, image: p.image, type: p.type, garmentType: p.garmentType || '' }).replace(/<\//g, '<\\/')};
+      // Show the photo for the picked colour (front + back), when this product has per-colour photos
+      var colorImages = ${JSON.stringify(p.colorImages || null).replace(/<\//g, '<\\/')};
+      var colorSel = document.getElementById('optColor');
+      function showColor() {
+        var ci = colorImages && colorSel && colorImages[colorSel.value];
+        if (!ci) return;
+        document.getElementById('imgFront').src = ci.front;
+        var back = document.getElementById('imgBack');
+        if (back && ci.back) back.src = ci.back;
+      }
+      if (colorSel) colorSel.addEventListener('change', showColor);   // swap only on a real pick, like the shop popup
       document.getElementById('addBtn').addEventListener('click', function() {
         var pick = function(id) { var el = document.getElementById(id); return el ? el.value : ''; };
         var size = pick('optSize'), color = pick('optColor'), style = pick('optStyle');

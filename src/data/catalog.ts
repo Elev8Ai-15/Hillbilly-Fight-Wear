@@ -21,6 +21,7 @@ export type ShopProduct = {
   styles?: string[]
   graphicId?: string        // Primary graphic overlay for front (maps to graphics[].id)
   backGraphicId?: string    // Back graphic overlay (maps to graphics[].id)
+  colorImages?: Record<string, { front: string; back?: string }>  // per-colour photos (key = colors[] name)
 }
 
 export const garments = [
@@ -347,6 +348,21 @@ export const decals: ShopProduct[] = [
 // Combined shopProducts for API endpoint and homepage rendering
 // Order: mens → womens → kids → hats → decals (matches UI category order)
 export const shopProducts: ShopProduct[] = [...mensClothing, ...womensClothing, ...kidsClothing, ...hats, ...decals]
+
+// Per-colour photos (2026-11-25): Grey + White are recoloured from Brian's REAL black photo so cut, fit and
+// print position match; Black is that photo cleaned and framed the same. Files: images/products/web/colors/.
+// Built by my-assistant notes/hfw-product-colour-views/scripts/run_all.py. Not here: k1 (its photos are m1's),
+// m14 (Espresso/Heather Tan), hats, decals. m2 has no back (its "back" photo is a front shot).
+const COLOR_VIEW_IDS = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13',
+  'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7']
+for (const p of shopProducts) {
+  if (!COLOR_VIEW_IDS.includes(p.id)) continue
+  const img = (c: string, v: string) => `/images/products/web/colors/${p.id}-${c.toLowerCase()}-${v}.webp?v=2`
+  p.colorImages = Object.fromEntries((p.colors || []).map((c) => [c, {
+    front: img(c, 'front'),
+    ...(p.id !== 'm2' ? { back: img(c, 'back') } : {}),
+  }]))
+}
 
 // Canonical URL slug for a product page: "/product/" + productSlug(p).
 // Ends with the id so the route can resolve the product even if the
