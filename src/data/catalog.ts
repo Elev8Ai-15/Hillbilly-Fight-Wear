@@ -22,6 +22,7 @@ export type ShopProduct = {
   graphicId?: string        // Primary graphic overlay for front (maps to graphics[].id)
   backGraphicId?: string    // Back graphic overlay (maps to graphics[].id)
   colorImages?: Record<string, { front: string; back?: string }>  // per-colour photos (key = colors[] name)
+  imageIsBack?: boolean     // `image` shows the BACK (print side) and backImage the front: labels swap, back shows first
 }
 
 export const garments = [
@@ -268,7 +269,7 @@ export const placements = [
 // MENS CLOTHING - T-Shirts and Hoodies
 export const mensClothing: ShopProduct[] = [
   { id: 'm1', title: 'MYOB Hoodie', vendor: 'Hillbilly Fight Wear', price: '$50.00', priceNum: 50, image: '/images/products/web/m1-myob-hoodie-front.webp', backImage: '/images/products/web/m1-myob-hoodie-back.webp', type: 'garment', garmentType: 'hoodie', sizes: ['S','M','L','XL','XXL'], colors: ['Black','White','Grey'], styles: ['Pullover','Zip-Up'], graphicId: 'myob' },
-  { id: 'm2', title: 'Thump a Stranger Hoodie', vendor: 'Hillbilly Fight Wear', price: '$50.00', priceNum: 50, image: '/images/products/web/m2-thump-hoodie-front.webp', backImage: '/images/products/web/m2-thump-hoodie-back.webp', type: 'garment', garmentType: 'hoodie', sizes: ['S','M','L','XL','XXL'], colors: ['Black','White','Grey'], styles: ['Pullover','Zip-Up'], graphicId: 'thump-a-stranger' },
+  { id: 'm2', imageIsBack: true, title: 'Thump a Stranger Hoodie', vendor: 'Hillbilly Fight Wear', price: '$50.00', priceNum: 50, image: '/images/products/web/m2-thump-hoodie-front.webp', backImage: '/images/products/web/m2-thump-hoodie-back.webp', type: 'garment', garmentType: 'hoodie', sizes: ['S','M','L','XL','XXL'], colors: ['Black','White','Grey'], styles: ['Pullover','Zip-Up'], graphicId: 'thump-a-stranger' },
   { id: 'm3', title: 'T-Shirt - HFW Classic', vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/web/m3-hfw-classic-front.webp', backImage: '/images/products/web/m3-hfw-classic-back.webp', type: 'garment', garmentType: 'tshirt', sizes: ['S','M','L','XL','XXL','XXXL'], colors: ['Black','White','Grey'], graphicId: 'hfw-logo' },
   { id: 'm4', title: 'T-Shirt - YYCF', vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/web/m4-yycf-front.webp', backImage: '/images/products/web/m4-yycf-back.webp', type: 'garment', garmentType: 'tshirt', sizes: ['S','M','L','XL','XXL','XXXL'], colors: ['Black','White','Grey'], graphicId: 'yes-you-can' },
   { id: 'm5', title: 'T-Shirt - Fun Ride', vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/web/m5-fun-ride-front.webp', backImage: '/images/products/web/m5-fun-ride-back.webp', type: 'garment', garmentType: 'tshirt', sizes: ['S','M','L','XL','XXL','XXXL'], colors: ['Black','White','Grey'], graphicId: 'fun-logo' },
@@ -276,7 +277,7 @@ export const mensClothing: ShopProduct[] = [
   { id: 'm7', title: 'T-Shirt - Human Cockfighter', vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/web/m7-hcf-front.webp', backImage: '/images/products/web/m7-hcf-back.webp', type: 'garment', garmentType: 'tshirt', sizes: ['S','M','L','XL','XXL','XXXL'], colors: ['Black','White','Grey'], graphicId: 'human-cockfighter' },
   { id: 'm8', title: 'T-Shirt - Thump a Stranger', vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/web/m8-thump-front.webp', backImage: '/images/products/web/m8-thump-back.webp', type: 'garment', garmentType: 'tshirt', sizes: ['S','M','L','XL','XXL','XXXL'], colors: ['Black','White','Grey'], graphicId: 'thump-a-stranger' },
   { id: 'm9', title: 'T-Shirt - WIMB', vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/web/m9-wimb-front.webp', backImage: '/images/products/web/m9-wimb-back.webp', type: 'garment', garmentType: 'tshirt', sizes: ['S','M','L','XL','XXL','XXXL'], colors: ['Black','White','Grey'], graphicId: 'wimb' },
-  { id: 'm10', title: 'T-Shirt - Cling to Guns', vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/web/m10-cling-guns-front.webp?v=2', backImage: '/images/products/web/m10-cling-guns-back.webp?v=2', type: 'garment', garmentType: 'tshirt', sizes: ['S','M','L','XL','XXL','XXXL'], colors: ['Black','White','Grey'], graphicId: 'cling-to-guns' },
+  { id: 'm10', title: 'T-Shirt - Cling to Guns', vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/web/m10-cling-guns-front.webp?v=3', backImage: '/images/products/web/m10-cling-guns-back.webp?v=3', type: 'garment', garmentType: 'tshirt', sizes: ['S','M','L','XL','XXL','XXXL'], colors: ['Black','White','Grey'], graphicId: 'cling-to-guns' },
   { id: 'm11', title: 'T-Shirt - MYOB', vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/web/m11-myob-front.webp', backImage: '/images/products/web/m11-myob-back.webp', type: 'garment', garmentType: 'tshirt', sizes: ['S','M','L','XL','XXL','XXXL'], colors: ['Black','White','Grey'], graphicId: 'myob' },
   { id: 'm12', title: 'Staunch Properties - CHM Edition', vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/chm-front-web.webp', backImage: '/images/products/chm-back-web.webp', type: 'garment', garmentType: 'tshirt', sizes: ['S','M','L','XL','XXL','XXXL'], colors: ['Black','White','Grey'], graphicId: 'staunch-chm' },
   { id: 'm13', title: 'T-Shirt - Goodwood', vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/web/m13-goodwood-front.webp', backImage: '/images/products/web/m13-goodwood-back.webp', type: 'garment', garmentType: 'tshirt', sizes: ['S','M','L','XL','XXL','XXXL'], colors: ['Black','White','Grey'] },
@@ -292,7 +293,7 @@ export const womensClothing: ShopProduct[] = [
   { id: 'w4', title: "Women's Tank - Thumpin Is Lovin", vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/web/w4-thumpin-tank.webp', backImage: '/images/products/web/womens-tank-back-universal.webp', type: 'garment', garmentType: 'tank-womens', sizes: ['S','M','L','XL'], colors: ['Black','White','Grey'], graphicId: 'thumpin-is-lovin-pink' },
   { id: 'w5', title: "Women's Tank - Yes You Can", vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/web/w5-yesyoucan-tank.webp', backImage: '/images/products/web/womens-tank-back-universal.webp', type: 'garment', garmentType: 'tank-womens', sizes: ['S','M','L','XL'], colors: ['Black','White','Grey'], graphicId: 'yes-you-can' },
   { id: 'w6', title: "Women's Tank - GNF", vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/web/w6-gnf-tank.webp', backImage: '/images/products/web/womens-tank-back-universal.webp', type: 'garment', garmentType: 'tank-womens', sizes: ['S','M','L','XL'], colors: ['Black','White','Grey'], graphicId: 'gnf' },
-  { id: 'w7', title: "Women's Tank - Thumpin Is Lovin (Hot Pink)", vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/web/w7-thumpin-hotpink-tank.webp', backImage: '/images/products/web/w7-thumpin-hotpink-tank-back.webp', type: 'garment', garmentType: 'tank-womens', sizes: ['S','M','L','XL'], colors: ['Black','White','Grey'], graphicId: 'thumpin-is-lovin-pink' }
+  { id: 'w7', title: "Women's Tank - Thumpin Is Lovin (Hot Pink)", vendor: 'Hillbilly Fight Wear', price: '$30.00', priceNum: 30, image: '/images/products/web/colors/w7-black-front.webp?v=4', backImage: '/images/products/web/colors/w7-black-back.webp?v=4', type: 'garment', garmentType: 'tank-womens', sizes: ['S','M','L','XL'], colors: ['Black','White','Grey'], graphicId: 'thumpin-is-lovin-pink' }
 ]
 
 // KIDS CLOTHING - Youth Hoodie
@@ -302,19 +303,19 @@ export const kidsClothing: ShopProduct[] = [
 
 // HATS - Trucker Hats and Beanies
 export const hats: ShopProduct[] = [
-  { id: 'h1', title: 'Beanie', vendor: 'Hillbilly Fight Wear', price: '$25.00', priceNum: 25, image: '/images/products/web/h1-beanie.webp?v=2', type: 'garment', garmentType: 'beanie', sizes: ['One Size'], colors: ['Black','Grey','White'] },
-  { id: 'h2', title: 'Fitted Hat - GNF White', vendor: 'Hillbilly Fight Wear', price: '$45.00', priceNum: 45, image: '/images/products/web/h2-gnf-white-fitted.webp?v=2', type: 'garment', garmentType: 'trucker-hat', sizes: ['S/M','L/XL'], colors: ['White'] },
-  { id: 'h3', title: 'Fitted Hat - GNF Black', vendor: 'Hillbilly Fight Wear', price: '$45.00', priceNum: 45, image: '/images/products/web/h3-gnf-black-fitted.webp?v=2', type: 'garment', garmentType: 'trucker-hat', sizes: ['S/M','L/XL'], colors: ['Black'] },
-  { id: 'h4', title: 'Fitted Hat - Cockfighter', vendor: 'Hillbilly Fight Wear', price: '$45.00', priceNum: 45, image: '/images/products/web/h4-cockfighter-fitted.webp?v=2', type: 'garment', garmentType: 'trucker-hat', sizes: ['S/M','L/XL'], colors: ['Black'] },
-  { id: 'h5', title: 'Fitted Hat - HFW', vendor: 'Hillbilly Fight Wear', price: '$45.00', priceNum: 45, image: '/images/products/web/h5-hfw-fitted.webp?v=2', type: 'garment', garmentType: 'trucker-hat', sizes: ['S/M','L/XL'], colors: ['Black'] },
+  { id: 'h1', title: 'Beanie', vendor: 'Hillbilly Fight Wear', price: '$25.00', priceNum: 25, image: '/images/products/web/h1-beanie.webp?v=3', type: 'garment', garmentType: 'beanie', sizes: ['One Size'], colors: ['Black','Grey','White'] },
+  { id: 'h2', title: 'Fitted Hat - GNF White', vendor: 'Hillbilly Fight Wear', price: '$45.00', priceNum: 45, image: '/images/products/web/h2-gnf-white-fitted.webp?v=3', type: 'garment', garmentType: 'trucker-hat', sizes: ['S/M','L/XL'], colors: ['White'] },
+  { id: 'h3', title: 'Fitted Hat - GNF Black', vendor: 'Hillbilly Fight Wear', price: '$45.00', priceNum: 45, image: '/images/products/web/h3-gnf-black-fitted.webp?v=3', type: 'garment', garmentType: 'trucker-hat', sizes: ['S/M','L/XL'], colors: ['Black'] },
+  { id: 'h4', title: 'Fitted Hat - Cockfighter', vendor: 'Hillbilly Fight Wear', price: '$45.00', priceNum: 45, image: '/images/products/web/h4-cockfighter-fitted.webp?v=3', type: 'garment', garmentType: 'trucker-hat', sizes: ['S/M','L/XL'], colors: ['Black'] },
+  { id: 'h5', title: 'Fitted Hat - HFW', vendor: 'Hillbilly Fight Wear', price: '$45.00', priceNum: 45, image: '/images/products/web/h5-hfw-fitted.webp?v=3', type: 'garment', garmentType: 'trucker-hat', sizes: ['S/M','L/XL'], colors: ['Black'] },
   // h6 Hard Hittin hat removed per request
-  { id: 'h7', title: 'Adjustable Hat - Fun Ride', vendor: 'Hillbilly Fight Wear', price: '$35.00', priceNum: 35, image: '/images/products/web/h7-fun-ride-adj.webp?v=2', type: 'garment', garmentType: 'trucker-hat', sizes: ['One Size'], colors: ['Black','White'] },
-  { id: 'h8', title: 'Adjustable Hat - HFW', vendor: 'Hillbilly Fight Wear', price: '$35.00', priceNum: 35, image: '/images/products/web/h8-hfw-adj.webp?v=2', type: 'garment', garmentType: 'trucker-hat', sizes: ['One Size'], colors: ['Black'] },
-  { id: 'h9', title: 'Adjustable Hat - Cockfighter', vendor: 'Hillbilly Fight Wear', price: '$35.00', priceNum: 35, image: '/images/products/web/h9-cockfighter-adj.webp?v=2', type: 'garment', garmentType: 'trucker-hat', sizes: ['One Size'], colors: ['Black'] },
-  { id: 'h10', title: 'Adjustable Hat - GNF', vendor: 'Hillbilly Fight Wear', price: '$35.00', priceNum: 35, image: '/images/products/web/h10-gnf-adj.webp?v=2', type: 'garment', garmentType: 'trucker-hat', sizes: ['One Size'], colors: ['Black','White'] },
-  { id: 'h11', title: 'Adjustable Hat - Cockfighter Grey', vendor: 'Hillbilly Fight Wear', price: '$35.00', priceNum: 35, image: '/images/products/web/h11-cockfighter-grey-adj.webp?v=2', type: 'garment', garmentType: 'trucker-hat', sizes: ['One Size'], colors: ['Grey'] },
-  { id: 'h12', title: 'Adjustable Hat - Cockfighter Black', vendor: 'Hillbilly Fight Wear', price: '$35.00', priceNum: 35, image: '/images/products/web/h12-cockfighter-black-adj.webp?v=2', type: 'garment', garmentType: 'trucker-hat', sizes: ['One Size'], colors: ['Black'] },
-  { id: 'h13', title: 'Fitted Hat - GNF Patriotic', vendor: 'Hillbilly Fight Wear', price: '$45.00', priceNum: 45, image: '/images/products/web/h13-gnf-patriotic-fitted.webp?v=2', type: 'garment', garmentType: 'trucker-hat', sizes: ['S/M','L/XL'], colors: ['Black'] },
+  { id: 'h7', title: 'Adjustable Hat - Fun Ride', vendor: 'Hillbilly Fight Wear', price: '$35.00', priceNum: 35, image: '/images/products/web/h7-fun-ride-adj.webp?v=3', type: 'garment', garmentType: 'trucker-hat', sizes: ['One Size'], colors: ['Black','White'] },
+  { id: 'h8', title: 'Adjustable Hat - HFW', vendor: 'Hillbilly Fight Wear', price: '$35.00', priceNum: 35, image: '/images/products/web/h8-hfw-adj.webp?v=3', type: 'garment', garmentType: 'trucker-hat', sizes: ['One Size'], colors: ['Black'] },
+  { id: 'h9', title: 'Adjustable Hat - Cockfighter', vendor: 'Hillbilly Fight Wear', price: '$35.00', priceNum: 35, image: '/images/products/web/h9-cockfighter-adj.webp?v=3', type: 'garment', garmentType: 'trucker-hat', sizes: ['One Size'], colors: ['Black'] },
+  { id: 'h10', title: 'Adjustable Hat - GNF', vendor: 'Hillbilly Fight Wear', price: '$35.00', priceNum: 35, image: '/images/products/web/h10-gnf-adj.webp?v=3', type: 'garment', garmentType: 'trucker-hat', sizes: ['One Size'], colors: ['Black','White'] },
+  { id: 'h11', title: 'Adjustable Hat - Cockfighter Grey', vendor: 'Hillbilly Fight Wear', price: '$35.00', priceNum: 35, image: '/images/products/web/h11-cockfighter-grey-adj.webp?v=3', type: 'garment', garmentType: 'trucker-hat', sizes: ['One Size'], colors: ['Grey'] },
+  { id: 'h12', title: 'Adjustable Hat - Cockfighter Black', vendor: 'Hillbilly Fight Wear', price: '$35.00', priceNum: 35, image: '/images/products/web/h12-cockfighter-black-adj.webp?v=3', type: 'garment', garmentType: 'trucker-hat', sizes: ['One Size'], colors: ['Black'] },
+  { id: 'h13', title: 'Fitted Hat - GNF Patriotic', vendor: 'Hillbilly Fight Wear', price: '$45.00', priceNum: 45, image: '/images/products/web/h13-gnf-patriotic-fitted.webp?v=3', type: 'garment', garmentType: 'trucker-hat', sizes: ['S/M','L/XL'], colors: ['Black'] },
 ]
 
 // DECALS / STICKERS
@@ -351,17 +352,15 @@ export const shopProducts: ShopProduct[] = [...mensClothing, ...womensClothing, 
 
 // Per-colour photos (2026-11-25): Grey + White are recoloured from Brian's REAL black photo so cut, fit and
 // print position match; Black is that photo cleaned and framed the same. Files: images/products/web/colors/.
-// Built by my-assistant notes/hfw-product-colour-views/scripts/run_all.py. Not here: k1 (its photos are m1's),
-// m14 (Espresso/Heather Tan), hats, decals. m2 has no back (its "back" photo is a front shot).
+// Built by my-assistant notes/hfw-product-colour-views/scripts/run_all.py. Not here: m14 (Espresso/Heather
+// Tan), hats, decals. m2: "front" files = its `image` (the print side, really the back; see imageIsBack).
+// w7: built from w4's photos (Brian's hot-pink photo is the wrong racerback style) with the ink turned pink.
 const COLOR_VIEW_IDS = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13',
-  'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7']
+  'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'k1']
 for (const p of shopProducts) {
   if (!COLOR_VIEW_IDS.includes(p.id)) continue
-  const img = (c: string, v: string) => `/images/products/web/colors/${p.id}-${c.toLowerCase()}-${v}.webp?v=2`
-  p.colorImages = Object.fromEntries((p.colors || []).map((c) => [c, {
-    front: img(c, 'front'),
-    ...(p.id !== 'm2' ? { back: img(c, 'back') } : {}),
-  }]))
+  const img = (c: string, v: string) => `/images/products/web/colors/${p.id}-${c.toLowerCase()}-${v}.webp?v=4`
+  p.colorImages = Object.fromEntries((p.colors || []).map((c) => [c, { front: img(c, 'front'), back: img(c, 'back') }]))
 }
 
 // Canonical URL slug for a product page: "/product/" + productSlug(p).

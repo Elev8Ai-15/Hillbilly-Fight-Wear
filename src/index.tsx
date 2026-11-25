@@ -164,9 +164,9 @@ app.get('/', (c) => {
   const generateProductCards = (items: ShopProduct[]) => items.map(product => `
     <div class="product-card${product.backImage ? ' has-back' : ''}" role="listitem" aria-label="${escHtml(product.title)} - ${product.price}" data-action="openProductModal" data-product-id="${product.id}" tabindex="0">
       <div class="product-image-wrapper">
-        <img src="${product.image}" alt="${escHtml(product.title)}" class="product-image product-img-front" loading="lazy" width="280" height="280">${product.backImage ? `
-        <img src="${product.backImage}" alt="${escHtml(product.title)} - Back" class="product-image product-img-back" loading="lazy" width="280" height="280">` : ''}
-      </div>${product.backImage ? '<div class="flip-hint"><i class="fas fa-sync-alt"></i> Hover for back</div>' : ''}
+        <img src="${product.image}" alt="${escHtml(product.title)}${product.imageIsBack ? ' - Back' : ''}" class="product-image product-img-front" loading="lazy" width="280" height="280">${product.backImage ? `
+        <img src="${product.backImage}" alt="${escHtml(product.title)} - ${product.imageIsBack ? 'Front' : 'Back'}" class="product-image product-img-back" loading="lazy" width="280" height="280">` : ''}
+      </div>${product.backImage ? `<div class="flip-hint"><i class="fas fa-sync-alt"></i> Hover for ${product.imageIsBack ? 'front' : 'back'}</div>` : ''}
       <h4 class="product-title"><a href="/product/${productSlug(product)}" class="product-title-link" data-action="productLink">${escHtml(product.title)}</a></h4>
       <div class="product-vendor">${escHtml(product.vendor)}</div>
       <div class="product-price" aria-label="Price: ${product.price}">${product.price}</div>
@@ -3061,8 +3061,8 @@ ${CF_BEACON}
         var frontActive = viewKey === 'front' ? 'background:#8B0000; color:#fff;' : 'background:#f5f5f5; color:#333;';
         var backActive = viewKey === 'back' ? 'background:#8B0000; color:#fff;' : 'background:#f5f5f5; color:#333;';
         viewToggleHtml = '<div style="display:flex; justify-content:center; gap:8px; padding:8px 0 0;">' +
-          '<button data-action="toggleModalView" data-product-id="' + product.id + '" data-view="front" style="padding:6px 16px; border:1px solid #ddd; border-radius:4px; cursor:pointer; font-size:0.8rem; font-weight:600; ' + frontActive + '">FRONT</button>' +
-          '<button data-action="toggleModalView" data-product-id="' + product.id + '" data-view="back" style="padding:6px 16px; border:1px solid #ddd; border-radius:4px; cursor:pointer; font-size:0.8rem; font-weight:600; ' + backActive + '">BACK</button>' +
+          '<button data-action="toggleModalView" data-product-id="' + product.id + '" data-view="front" style="padding:6px 16px; border:1px solid #ddd; border-radius:4px; cursor:pointer; font-size:0.8rem; font-weight:600; ' + frontActive + '">' + (product.imageIsBack ? 'BACK' : 'FRONT') + '</button>' +
+          '<button data-action="toggleModalView" data-product-id="' + product.id + '" data-view="back" style="padding:6px 16px; border:1px solid #ddd; border-radius:4px; cursor:pointer; font-size:0.8rem; font-weight:600; ' + backActive + '">' + (product.imageIsBack ? 'FRONT' : 'BACK') + '</button>' +
         '</div>';
       }
       

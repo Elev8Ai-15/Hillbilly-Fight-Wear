@@ -246,8 +246,8 @@ ${CF_BEACON}
     <nav class="crumb"><a href="/#shop">&larr; All products</a></nav>
     <div class="grid">
       <div class="imgs">
-        <img id="imgFront" src="${p.image}" alt="${title}" width="600">
-        ${p.backImage ? `<img id="imgBack" src="${p.backImage}" alt="${title} - back" width="600" loading="lazy">` : ''}
+        <img id="imgFront" src="${p.image}" alt="${title}${p.imageIsBack ? ' - back' : ''}" width="600">
+        ${p.backImage ? `<img id="imgBack" src="${p.backImage}" alt="${title} - ${p.imageIsBack ? 'front' : 'back'}" width="600" loading="lazy">` : ''}
       </div>
       <div>
         <h1>${title}</h1>
